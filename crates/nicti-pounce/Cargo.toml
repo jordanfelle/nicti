@@ -11,6 +11,6 @@ sysinfo = "0.40"
 thiserror = "2"
 
 [target.'cfg(windows)'.dependencies]
-windows = { version = "0.62", features = ["Win32_Graphics_Dxgi", "Win32_Foundation", "Win32_System_Performance"] }
+windows = { version = "0.101", features = ["Win32_Graphics_Dxgi", "Win32_Foundation", "Win32_System_Performance"] }
 
 [dev-dependencies]
