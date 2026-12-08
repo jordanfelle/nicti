@@ -91,8 +91,7 @@ impl WatermarkSource {
     }
 
     pub fn from_svg(text: String) -> Result<Self, WatermarkError> {
-        let tree = usvg::Tree::from_str(&text, &svg_options())
-            .map_err(|e| WatermarkError::Svg(e.to_string()))?;
+        let tree = parse_svg(&text)?;
         let size = tree.size();
         if !(size.width() > 0.0 && size.height() > 0.0) {
             return Err(WatermarkError::Empty);
@@ -158,16 +157,16 @@ impl WatermarkSource {
 /// Parse options for a logo: an `<image xlink:href>` may only be an inline `data:` URL. usvg's
 /// default also reads arbitrary local paths, which would let a logo file pull other files' pixels
 /// into every export.
-fn svg_options() -> usvg::Options<'static> {
-    let mut options = usvg::Options::default();
-    options.image_href_resolver.resolve_string = Box::new(|_, _| None);
-    options
+fn parse_svg(svg: &str) -> Result<usvg::Tree, WatermarkError> {
+    let mut resolvers = usvg::Resolvers::default();
+    resolvers.image_href.resolve_string = Box::new(|_, _, _| None);
+    usvg::Tree::from_str(svg, &usvg::Options::default(), &resolvers)
+        .map_err(|e| WatermarkError::Svg(e.to_string()))
 }
 
 /// Rasterizes an SVG at `width` x `height` into straight-alpha RGBA (sRGB-encoded color).
 pub fn rasterize_svg(svg: &str, width: u32, height: u32) -> Result<RgbaImage, WatermarkError> {
-    let tree = usvg::Tree::from_str(svg, &svg_options())
-        .map_err(|e| WatermarkError::Svg(e.to_string()))?;
+    let tree = parse_svg(svg)?;
     let mut pixmap = tiny_skia::Pixmap::new(width, height).ok_or(WatermarkError::Empty)?;
     let size = tree.size();
     let transform = tiny_skia::Transform::from_scale(
