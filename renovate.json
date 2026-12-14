@@ -46,7 +46,15 @@
       "matchManagers": ["cargo"],
       "matchPackageNames": ["wgpu", "eframe", "egui", "egui-wgpu", "egui_kittest"],
       "groupName": "wgpu + eframe/egui/egui-wgpu",
+      "separateMajorMinor": false,
       "automerge": false
+    },
+    {
+      "description": "A new wgpu release on its own cannot build: eframe/egui-wgpu pin the wgpu version they were released against, so the group above has nothing to move with it until egui follows (#835). Hold new wgpu majors on the Dependency Dashboard; tick it there once an eframe release uses that wgpu, and the whole group (kept on one branch by separateMajorMinor) moves together. While a wgpu major waits, egui updates in the group wait with it.",
+      "matchManagers": ["cargo"],
+      "matchPackageNames": ["wgpu"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
     },
     {
       "description": "spikes/* are throwaway research crates deleted on promotion (see CLAUDE.md's package map section) -- a bump PR against one is pure churn nobody will act on before the whole crate is deleted or promoted. A dependency shared with a real crates/* or root manifest still gets bumped normally via that manifest's own PR. (spikes/den, this rule's original motivating case with its five already-rejected catalog-engine candidates, was itself deleted in #123.)",
