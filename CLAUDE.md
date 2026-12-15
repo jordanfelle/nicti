@@ -109,11 +109,8 @@ gh issue edit N --repo jordanfelle/nicti --add-assignee jordanfelle --add-label 
 if it's ever missing.) When the PR merges, `gh issue close N` and drop the `in-progress` label in
 the same turn as the merge — don't leave it dangling on a closed issue.
 
-This is this repo's equivalent of the Shutterpaws/Scrumboy board-sync rule (see the launch-root
-`~/git/CLAUDE.md`'s ticket-lifecycle rule) — same reasoning, adapted to plain GitHub Issues
-instead of a Scrumboy board: an issue sitting unassigned and unlabeled while a branch is actively
-open on it is invisible to anyone (including a future session) checking what's already spoken
-for. Missed once on #38 (2026-09-26) — the worktree and PR were created without this step.
+An issue that is unassigned and unlabeled while a branch is open on it is invisible to anyone (including a future
+session) checking what's already spoken for.
 
 ## PR conventions
 
@@ -147,9 +144,7 @@ See CONTRIBUTING.md's "Building, testing, linting" section for the exact command
 CI's exclude flag for `retina`) and why `--workspace`/`--all` are required — the
 root `Cargo.toml` is both the workspace root and a real package (`nicti`), not a virtual manifest,
 so a bare `cargo test`/`cargo clippy` (no `-p`/`--workspace`) or a bare `cargo fmt --check` (no
-`--all`) silently only checks the root crate and skips `spikes/*`/`bench/whisker` entirely — this
-exact gap produced a false-negative "clean" local result once on a real PR whose CI then failed
-`cargo fmt` on six files in the (now-deleted) `spikes/den` (fixed alongside #19/ADR-0019).
+`--all`) silently only checks the root crate and skips `spikes/*`/`bench/whisker` entirely.
 
 ## CI
 
