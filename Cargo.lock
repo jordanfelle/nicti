@@ -146,7 +146,7 @@ dependencies = [
  "ndk-context",
  "ndk-sys",
  "num_enum",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -350,7 +350,7 @@ dependencies = [
  "num-traits",
  "pastey 0.1.1",
  "rayon",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "v_frame",
  "y4m",
 ]
@@ -663,7 +663,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "wgpu",
 ]
 
@@ -713,7 +713,7 @@ dependencies = [
  "rand_distr 0.5.1",
  "rayon",
  "safetensors",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "tokenizers",
  "yoke",
  "zerocopy 0.8.66",
@@ -733,7 +733,7 @@ dependencies = [
  "rayon",
  "safetensors",
  "serde",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -857,7 +857,7 @@ version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0fa961b519f0b462e3a3b4a34b64d119eeaca1d59af726fe450bbba07a9fc0a1"
 dependencies = [
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -1237,7 +1237,7 @@ dependencies = [
  "serde_json",
  "sysinfo 0.37.2",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "wgpu",
  "windows 0.62.2",
 ]
@@ -1591,7 +1591,7 @@ dependencies = [
  "epaint",
  "log",
  "profiling",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "type-map",
  "web-time",
  "wgpu",
@@ -1834,7 +1834,7 @@ dependencies = [
  "cfg-if",
  "document-features",
  "num-traits",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -2498,7 +2498,7 @@ dependencies = [
  "hashbrown 0.16.1",
  "log",
  "presser",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "windows 0.62.2",
 ]
 
@@ -2630,7 +2630,7 @@ dependencies = [
  "serde_json",
  "sysinfo 0.37.2",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "unicode-normalization",
  "walkdir 2.5.1",
  "windows-sys 0.61.2",
@@ -2936,7 +2936,7 @@ dependencies = [
  "jni-sys 0.4.1",
  "log",
  "simd_cesu8",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "windows-link 0.100.0",
 ]
 
@@ -3308,7 +3308,7 @@ dependencies = [
  "flate2",
  "regex",
  "roxmltree 0.20.0",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -3452,7 +3452,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.3",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "zune-jpeg",
 ]
 
@@ -3735,7 +3735,7 @@ dependencies = [
  "once_cell",
  "rustc-hash 1.1.0",
  "spirv",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "unicode-ident",
 ]
 
@@ -3748,7 +3748,7 @@ dependencies = [
  "hashbrown 0.17.2",
  "indexmap 2.15.0",
  "rustc-hash 1.1.0",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -3865,7 +3865,7 @@ dependencies = [
  "nicti-claw",
  "roxmltree 0.21.3",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "windows 0.101.0",
 ]
 
@@ -3886,7 +3886,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "toml 1.2.3+spec-1.1.0",
  "wasmtime",
 ]
@@ -3906,7 +3906,7 @@ dependencies = [
  "nicti-iris",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "zune-jpeg",
 ]
 
@@ -3927,7 +3927,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.3",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -3935,7 +3935,7 @@ name = "nicti-haw"
 version = "0.0.0"
 dependencies = [
  "ort",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -3967,7 +3967,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "trash",
  "unicode-normalization",
  "walkdir 3.1.1",
@@ -3981,7 +3981,7 @@ dependencies = [
  "blake3",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "uuid",
 ]
 
@@ -4021,7 +4021,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "unicode-width",
  "wgpu",
 ]
@@ -4031,7 +4031,7 @@ name = "nicti-pounce"
 version = "0.0.0"
 dependencies = [
  "sysinfo 0.40.5",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "windows 0.101.0",
 ]
 
@@ -4058,7 +4058,7 @@ dependencies = [
  "serde_json",
  "skrifa 0.50.0",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "tiff",
  "tiny-skia",
  "usvg 0.51.0",
@@ -4090,7 +4090,7 @@ dependencies = [
  "quick-xml 0.43.0",
  "serde",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -4117,7 +4117,7 @@ dependencies = [
  "nicti-tapetum",
  "ort",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -4128,7 +4128,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.3",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "ureq",
  "zip",
 ]
@@ -4148,7 +4148,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -4169,7 +4169,7 @@ dependencies = [
  "pollster",
  "serde",
  "serde_json",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "wgpu",
 ]
 
@@ -5109,7 +5109,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "tiny-skia",
  "usvg 0.48.1",
  "wgpu",
@@ -5218,7 +5218,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -5239,7 +5239,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "zune-jpeg",
 ]
 
@@ -5458,7 +5458,7 @@ dependencies = [
  "rand 0.9.5",
  "rand_chacha 0.9.0",
  "simd_helpers",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "v_frame",
  "wasm-bindgen",
 ]
@@ -5532,7 +5532,7 @@ dependencies = [
  "rayon",
  "rustc_version",
  "serde",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "toml 0.8.23",
  "uuid",
  "weezl",
@@ -5737,7 +5737,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -5793,7 +5793,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -5810,7 +5810,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.3",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "zune-jpeg",
 ]
 
@@ -5835,7 +5835,7 @@ version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "353b74f9810d5b085b6c42c9d86a5f0fdb795553235cdd48753b32e3809d18a7"
 dependencies = [
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -6136,7 +6136,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -6301,7 +6301,7 @@ dependencies = [
  "serde_json",
  "sha2 0.11.3",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "webp",
  "windows-sys 0.61.2",
  "zune-jpeg",
@@ -6353,7 +6353,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "zune-jpeg",
 ]
 
@@ -6543,11 +6543,11 @@ dependencies = [
 
 [[package]]
 name = "thiserror"
-version = "2.0.21"
+version = "2.0.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+checksum = "7b7327c14fbbaded77b23f1429185cf047428534ba6ca9f748e5cc2dcafc32ba"
 dependencies = [
- "thiserror-impl 2.0.21",
+ "thiserror-impl 2.0.22",
 ]
 
 [[package]]
@@ -6563,9 +6563,9 @@ dependencies = [
 
 [[package]]
 name = "thiserror-impl"
-version = "2.0.21"
+version = "2.0.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+checksum = "b986a5e7f7af45e778b1dfb9aa98546d812c3bb6b7250d58fefc5014e90b8e7b"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -6651,7 +6651,7 @@ dependencies = [
  "serde",
  "serde_json",
  "spm_precompiled",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "unicode-normalization-alignments",
  "unicode-segmentation",
  "unicode_categories",
@@ -7048,7 +7048,7 @@ dependencies = [
  "log",
  "peniko",
  "smallvec",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
 ]
 
 [[package]]
@@ -7592,7 +7592,7 @@ dependencies = [
  "raw-window-handle",
  "rustc-hash 1.1.0",
  "smallvec",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "wgpu-core-deps-apple",
  "wgpu-core-deps-emscripten",
  "wgpu-core-deps-wasm",
@@ -7683,7 +7683,7 @@ dependencies = [
  "renderdoc-sys",
  "smallvec",
  "static_assertions",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "wasm-bindgen",
  "wayland-sys",
  "web-sys",
@@ -8290,7 +8290,7 @@ dependencies = [
  "log",
  "os_pipe",
  "rustix 1.1.7",
- "thiserror 2.0.21",
+ "thiserror 2.0.22",
  "tree_magic_mini",
  "wayland-backend",
  "wayland-client",
