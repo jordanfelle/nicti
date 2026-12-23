@@ -36,15 +36,15 @@ Full reasoning/history: `docs/decisions/export.md`.
 - **Open follow-ups**: reference-machine run (real full-res GPU resize timing + LRC export-
   throughput comparison for `docs/benchmarks.md`'s >=2x target, plus a reference-hardware
   re-confirmation of #223's JPEG-encoder speed ratio — this sandbox's numbers are Linux CPU, not
-  the Windows target), and a real-NEF re-measurement of #223's whole comparison once #41's render
-  pipeline exists (synthetic-image-only so far).
+  the Windows target), and a real-NEF re-measurement of #223's whole comparison
+  (synthetic-image-only so far; the render pipeline it needed now exists).
 
 - **Export pipeline (#57, landed)** — ...
-- **Streaming shrink (#336)** — a plain-shrink export resizes tiles as they arrive (`preen::resize::StreamResizer`, `pelt::export::sink::RenderSink`), so the full frame is never resident. Readback is still full-res. ...
-- **Output sharpening (#339)** — `preen::sharpen`, luma unsharp after the resize and before the watermark; table untuned (needs LRC/print comparison). ...
-- **GPS EXIF (#340)** — source GPS read into `SourceExif.gps`; `MetadataSpec.include_location` (default off, All policy only) writes it; JPEG/PNG/TIFF verified in exiftool. #632: the catalog position (`asset_gps`, incl. GPX-geotagged) wins over the file's (`SourceMetadata::effective_gps`), the fix's date/time/speed/track/direction travel only with the file's own fix, and the same position goes into the XMP as `exif:GPS*` (same opt-in). ...
-- **Export planning job (#343)** — `ExportRun::start` validates then plans on a Pounce CPU job (`PlanJob`); `preparing()`/phases in `export/jobs.rs`; planning failures end the run with a report. ...
-- **WebP/AVIF validation (#360/#361)** — both in the exiftool validate matrix, `Validate: OK`. Lossy WebP landed in #639 (`FormatSpec::WebpLossy`, libwebp + img-parts metadata). ...
+- **Streaming shrink (#336)** — a plain-shrink export resizes tiles as they arrive (`preen::resize::StreamResizer`, `pelt::export::sink::RenderSink`), so the full frame is never resident. Readback is still full-res. Full: `grep -nF '#336' .claude/docs/export/REFERENCE-full.md`.
+- **Output sharpening (#339)** — `preen::sharpen`, luma unsharp after the resize and before the watermark; table untuned (needs LRC/print comparison). Full: `grep -nF '#339' .claude/docs/export/REFERENCE-full.md`.
+- **GPS EXIF (#340)** — source GPS read into `SourceExif.gps`; `MetadataSpec.include_location` (default off, All policy only) writes it; JPEG/PNG/TIFF verified in exiftool. #632: the catalog position (`asset_gps`, incl. GPX-geotagged) wins over the file's (`SourceMetadata::effective_gps`), the fix's date/time/speed/track/direction travel only with the file's own fix, and the same position goes into the XMP as `exif:GPS*` (same opt-in). Full: `grep -nF '#340' .claude/docs/export/REFERENCE-full.md`.
+- **Export planning job (#343)** — `ExportRun::start` validates then plans on a Pounce CPU job (`PlanJob`); `preparing()`/phases in `export/jobs.rs`; planning failures end the run with a report. Full: `grep -nF '#343' .claude/docs/export/REFERENCE-full.md`.
+- **WebP/AVIF validation (#360/#361)** — both in the exiftool validate matrix, `Validate: OK`. Lossy WebP landed in #639 (`FormatSpec::WebpLossy`, libwebp + img-parts metadata). Full: `grep -nF '#360' .claude/docs/export/REFERENCE-full.md`.
 - **JPEG XL (#359)** — `FormatSpec::Jxl` (`jixel`, pure Rust, lossy VarDCT by quality or lossless, 8/16-bit, EXIF/XMP boxes); sRGB and Display P3 only (`SpecError::JxlColorSpace`, Adobe RGB has no enumerated primaries); exiftool `-validate` OK; round-trip tests decode with `jxl-oxide`. Detail: `docs/decisions/export.md`.
 - **Gotcha (#57)**: `RenderGraph::apply_document` recomputes *every* node's hash from the document,
   so `set_own_hash(DECODE, identity)` is undone on the next render and two same-size photos share
@@ -60,7 +60,7 @@ Full reasoning/history: `docs/decisions/export.md`.
   TIFF = `tiff` crate with resolution/ICC (UNDEFINED type)/XMP tags and EXIF (#337, `tiff_exif.rs`). EXIF `ColorSpace` is
   0xFFFF for non-sRGB. exiftool `-validate` clean, except two known TIFF quirks (Adobe-Deflate
   flag; odd IFD offsets after an odd compressed strip).
-- **WebP/AVIF (#429)**: lossless WebP (`image-webp`); AVIF (`ravif`, feature `avif`/`avif-export`, on by default since #680, sRGB only) ...
+- **WebP/AVIF (#429)**: lossless WebP (`image-webp`); AVIF (`ravif`, feature `avif`/`avif-export`, on by default since #680, sRGB only). Full: `grep -nF '#429' .claude/docs/export/REFERENCE-full.md`.
 - **Edits (#57)**: read from `CatalogStore::get_master_edit`; Develop autosaves. AI Remove spots
   are skipped at export (patches aren't persisted, #324); local adjustments (masks) are applied at the photo's own extent (#354, see `masking`); a missing/changed DCP profile fails that
   photo rather than exporting different colors. Export rotates by the file's EXIF Orientation.

@@ -37,7 +37,7 @@ Full reasoning/history: `docs/decisions/denoise.md`.
   constraint caused at the image border. General, not SCUNet-specific in its code.
 - **Fixed color treatment for comparison**: camera RGB → XYZ(D50) via LibRaw's no-profile matrix →
   linear sRGB (published Bradford-adapted constant) → sRGB OETF — deliberately not ADR-0038's real
-  DCP pipeline (still its own open research pass).
+  DCP pipeline (in production since #42, see `color`; not used in this comparison).
 - **Toolchain gotcha**: cross-compiling to `x86_64-pc-windows-gnu` needs rustup's toolchain
   directory first on PATH for *both* `cargo` and `rustc` — cargo shells out to a bare `rustc`
   lookup, so pointing only `cargo` at rustup while `rustc` still resolves to Homebrew's Rust (no

@@ -4,6 +4,8 @@
 
 Full reasoning/history: `docs/decisions/catalog-engine.md`.
 
+- **Additive backup copy (#305):** `nicti-lair/src/backup.rs`. `back_up_root` copies every RAW/JPEG under a source root to the same relative path under a target via `offering::offer_file` (verified, never overwrites). Never deletes or mirrors deletions; a differing backed-up copy is reported (`Differs`), not replaced or duplicated. Target identity: `init_target` writes a random-id `.nicti-backup-target` marker, `open_target(root, saved_id)` refuses a missing/foreign/other marker (secondary signal per ADR-0071; a cloned drive shares it). Source/target overlap refused. UI (#622): `nicti-pelt/src/backup_copy_ui.rs` ("Back up to another drive" in the Library controls: set up a target after `backup::assess_target_folder` warns about a non-empty / in-library / library-containing folder, saved in `<catalog>.backup-target.json`; per-folder or all-folders `pounce_jobs::BackupCopyJob` (`BackupRun` stepper, one file per step, opens the target by saved id first); Differs/failed lists). Not built (#709): scheduling / back-up-after-import, cloud targets, a cache-bypassing read-back.
+
 - **Chosen: SQLite** (`rusqlite`, WAL) — `docs/adr/0067`. `(model, rating)` composite index,
   `GLOB` not `LIKE` for prefix scans. Clears every gate at 2M assets except
   faceted-filter-with-facet-counts (closed by the facet-count cache below). DuckDB kept as the

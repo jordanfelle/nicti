@@ -17,8 +17,8 @@ Full reasoning/history: `docs/decisions/render-graph.md`.
 - **Render graph (#44)** — `docs/adr/0044`: **Proposed**, kernel-level decision rules measured
   clean on real RTX 5080 hardware; full pipeline landed in #45 (4/4 PRs: pawprint+graph,
   GpuContext/frames/execution trait, real decode/live-suffix/geometry, tiled full-res path + real-
-  NEF goldens via `bench/knead`) — the hero-scenario screen-capture pass is a separate follow-up
-  issue (filed when #45 itself closes).
+  NEF goldens via `bench/knead`) — the hero-scenario screen-capture pass is still a separate
+  follow-up.
 - **Stage order**: baked prefix `decode → demosaic (AHD) → denoise (SCUNet) → lens correction →
   heal/remove` → (#49, amends ADR-0044) the neutral render for AI masks taps **post-lens, pre-heal**, a
   keying-only node that is not executed → one
@@ -57,7 +57,7 @@ Full reasoning/history: `docs/decisions/render-graph.md`.
 - **Lens correction**: confirmed in the baked prefix, before ADR-0038's color pipeline (#191) — CA
   correction is calibrated in camera-native RGB channel space, which no longer exists once
   cam→XYZ mixes channels, so it must precede that matrix. **Real since #428 (`docs/adr/0428`)** —
-  see the next bullets; the NEF correction-data source is Nikon's embedded blob (#410, opt-in), lensfun deferred.
+  see the next bullets; the NEF correction-data source is Nikon's embedded blob (#410, opt-in), with an opt-in lensfun fallback (#462).
 - **Point curves, Color Grading, Point Color ...
 - **Calibration + Look curve (#381, ...
 - **Lens stage + Defringe (#428)**: ...
@@ -77,14 +77,14 @@ Full reasoning/history: `docs/decisions/render-graph.md`.
   `max_storage_buffer_binding_size` (128MiB exactly, measured in this sandbox) well before real
   hardware's own limit -- `stages::rows_per_strip` splits the upload into per-strip buffers/
   dispatches, each writing to the correct absolute row range of the one shared output texture.
-- **CPU-vs-GPU equivalence table (#538)**: `nicti-tapetum/src/equivalence.rs` -- 139 `LiveParams` edit cases (every tone/tone-curve/HSL/exposure/vibrance/WB/shadow-tint/sharpen/noise-reduction slider, both signs where it has an effect, two magnitudes), each on the camera matrix and on the identity matrix (so the grey ramp stays achromatic), through the real live suffix vs the `color::` twins, bounds mean < 0.5 / max <= 3 LSB (1/255 of *linear* values, clamped; not sRGB-encoded, which would weight shadows ~13x harder); every case must also move the image off the identity render; `COVERAGE` classifies every spine stage (Table / named Parity test that must exist / Exempt / Gap, gap count capped), so a new stage fails until classified. `test_util::required_test_gpu` fails instead of skipping when `NICTI_REQUIRE_GPU` is set (the windows test job sets it); lavapipe is enough locally. The twin is fed the same f16-rounded input the GPU reads (#701: the one 3.6 LSB divergence was that harness mismatch, worst case now 0.27 LSB; `KNOWN_DIVERGENCES` is empty); since #702 calibration shadows tint, Sharpen and Noise Reduction are Table stages too (300 cases, whole-image `cpu_image` reference for the Detail pass, no recorded gaps).
+- **CPU-vs-GPU equivalence table (#538)**: `nicti-tapetum/src/equivalence.rs` pins the live suffix to the `color::` twins (mean < 0.5, max <= 3 LSB of linear values). A new spine stage fails until it is classified in `COVERAGE`. `NICTI_REQUIRE_GPU` makes a missing GPU fail instead of skip. Full: `grep -nF '#538' .claude/docs/render-graph/REFERENCE-full.md`.
 - **Open follow-ups**: #189 (screen-res-first denoise scheduling), #190 (real-photo compression
-  ratio, blocked on #45).
+  ratio and disk-tier codec for baked frames).
 - **#46 slice 1/5 (typed params + Basic + WB, ...
 - **#46 completion (remaining slices, all in ...
 - **Upright (#427, `docs/adr/0427`)** — `nicti_tapetum::upright` (segments -> RANSAC VPs -> `K R^T K^-1` `Homography`); `CropParams.upright` stores angles + focal/diagonal; `present_sample.wgsl` applies it after the crop affine (`CropKernel::set_upright`, parity-tested vs `sample_bilinear_upright`). Focal is a 28mm fallback until EXIF is plumbed; thresholds untuned.
 - **Crop/straighten/auto-level (#47)** — ...
-- **Crop stays inside the straightened image (#557)** — `geometry::{max_inscribed_scale, fit_crop_to_rotated}` + `CropParams::fit_to_rotated(source)`, called on every angle edit (slider, rotate drag, Ctrl-drag, auto-level); shrinks about the centre keeping aspect, slides back if off-centre. Also applied once when a document loads (`render::fit_loaded_crop`, #589); the catalog's copy stays the saved baseline, so the fit counts as an edit and is saved (export, the grid and the rendered-preview tier read the catalog row). The Rotate slider fits each drag step from the crop the drag started with (`CropParams::with_rotation_fitted` + `crop_after_rotation_edit`), so lowering the angle regrows it. Upright needs no extra fit: its homography is zoomed so the whole frame samples inside the source, so any crop the straighten fit accepts does too (pinned by `geometry::upright_never_samples_outside_a_crop_the_straighten_fit_accepts`). #379 (LRC `CropAngle` import) can call the same helper.
+- **Crop stays inside the straightened image (#557)**: every angle edit calls `CropParams::fit_to_rotated`; a slider drag fits each step from the crop the drag started with (`crop_after_rotation_edit`). The fit on document load (#589) counts as an edit and is saved. Full: `grep -nF '#557' .claude/docs/render-graph/REFERENCE-full.md`.
 - **`spine.rs` + `render_live` (#57)**: the production graph (`build_graph`), registry
   (`build_registry`), `LIVE_IDS`/`BAKED_IDS` and `resolve_inputs(doc, frame, extent, profile,
   pixel_scale) -> RenderInputs` (live params, heal params, crop rect, crop transform) — shared by

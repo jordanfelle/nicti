@@ -200,7 +200,7 @@ px away). `color::defringe_pixel` is the CPU twin the shader is proven against.
 Not verified: no real photo or profile-carrying DNG has been through it; the CA/defringe constants are
 LightCraft's untuned values; the opcode centre/radius are taken over the decoded frame (ActiveArea/
 DefaultCrop offsets ignored); no Vulkan-and-Dx12 run on the RTX 5080. AI masks and AI removal still infer
-from the uncorrected decode, which is #358.
+from the uncorrected decode, which is #358 (since fixed, see `masking.md`).
 
 ## #380: global Presence and post-crop Effects
 

@@ -28,8 +28,7 @@ Full reasoning/history: `docs/decisions/xmp-interop.md`.
 - **`crs:` write gate (layer c)**: write only if the sidecar's current hash still matches what
   Nicti last wrote there (`conflict::should_write_crs`) — never on an explicit-export-only basis.
 - **Conflict rule**: ADR-0021's hash-then-mtime-then-ambiguity-window rule, reimplemented against
-  real file mtimes/hashes (not depended on from `spikes/pawprint` — spikes don't depend on other
-  spikes in this repo, only on real `crates/*`).
+  real file mtimes/hashes (`nicti-scent/src/conflict.rs`).
 
 - **#60 (phase-1 coexistence, landed)**: sidecar sync for NEF/NRW (and DNG since #428 ingests it; #372 pins it with tests -- a DNG is never rewritten, ADR-0059), layer (a) only (+ `nicti:pick`).
   Sides compare by canonical `Markers`, not bytes. Read path = ADR-0021 newer-wins using
@@ -65,4 +64,4 @@ Full reasoning/history: `docs/decisions/xmp-interop.md`.
 - #431 GPX geotagging (`nicti-scent::gpx`): `parse_gpx` (GPX 1.0/1.1 tracks only, interpolation within a
   segment never across one, depth/point limits), `camera_time_to_unix` (EXIF time has no zone: caller
   supplies camera UTC offset + drift), `geotag` writes `exif:GPS*` via `Patch.gps` (replaces attr- and
-  element-form, `Some(None)` clears). Applied by #536 (`nicti-lair::trail::geotag_assets`, below); the apply-GPX UI and Info display are #668.
+  element-form, `Some(None)` clears). Applied by #536 (`nicti-lair::trail::geotag_assets`); UI and Info display in #668 (both above).
