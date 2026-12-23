@@ -50,14 +50,10 @@ Full reasoning/history: `docs/decisions/release.md`.
   auto-installed over a stable install. No separate `develop` branch: `main` only ever advances
   via a reviewed, CI-passing PR merge already, so it's already the "always good, frequently
   updated" branch a `develop` branch would otherwise exist for. **The `edge` release/tag is
-  force-moved and reused, never deleted** (four rounds of CodeRabbit review on PR #268 — see the
-  workflow's own comments for the full list: a delete-then-recreate approach's availability gap
-  and stale-tag risk, stale-asset accumulation across version bumps, a wrong plural/singular
-  tag-ref GET endpoint, a concurrent-run race fixed by serializing main-push runs via
-  `cancel-in-progress: false`, and asset uploads staged under a temp name then server-side
-  renamed into place instead of `--clobber`, since `--clobber` itself deletes-then-uploads each
-  same-named asset non-atomically — the case that hits on every ordinary push, not just a
-  version bump). **Known limit**: a GitHub Actions concurrency group holds one running + one
+  force-moved and reused, never deleted**: delete-then-recreate leaves an
+  availability gap and can leave a stale tag. Main-push runs are serialized (`cancel-in-progress: false`). Assets upload under
+  a temp name and are renamed server-side, because `--clobber` deletes before it uploads. Remove stale assets when the version
+  changes. The reasons are in the workflow's comments. **Known limit**: a GitHub Actions concurrency group holds one running + one
   pending run, not an unbounded queue — a third push landing while two are already in flight
   discards the *second* push's pending run (the channel still converges on the true tip of main
   once the burst settles; it just isn't guaranteed to publish one distinct build per individual

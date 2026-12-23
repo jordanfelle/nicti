@@ -21,10 +21,10 @@ Full reasoning/history: `docs/decisions/jobs.md`.
   `Pounce::snapshot()`: collapsed, running/queued counts + a `TelemetrySampler` readout (CPU/RAM/
   VRAM, VRAM shown "n/a" rather than fabricated when unavailable); expanded, one row per job with
   a progress bar/spinner and a cancel button; plus a live CPU-lane concurrency `DragValue`. The
-  Library view's Import/Sync buttons (`app.rs`) register a placeholder single-volume root (no real
-  volume-identity system wired into this shell yet) and submit `IngestJob`/`SyncJob`.
+  Library view's Import/Sync buttons (`app.rs`) register the root through `scruff::register_root`
+  (real volume identity, placeholder only when the volume can't be identified; see `volume-identity`) and submit `IngestJob`/`SyncJob`.
 - **Scheduler (#54)** — `docs/adr/0054`: **Proposed**, same-API and cross-API contention both
-  measured on real RTX 5080 hardware; wiring into a real bake pipeline is #55's build.
+  measured on real RTX 5080 hardware; the production runtime is `nicti-pounce` (#55).
 - **Model**: `job::ChunkedJob` (`spec()`/`step() -> Yield|Done`) — cooperative cancellation only
   *between* chunks, never mid-chunk (neither `wgpu::Queue::submit` nor `ort::Session::run` support
   interrupting a call in flight). Two-class `queue::Scheduler`: foreground always dequeues before
@@ -66,7 +66,7 @@ Full reasoning/history: `docs/decisions/jobs.md`.
   present on the reference machine and was re-installed fresh this pass (Python 3.13 venv,
   `onnxruntime-gpu==1.30.0`, `nvidia-cudnn-cu13==9.26.0.51` — matching #40's own cited versions,
   pip/winget only, no NVIDIA login) — check before assuming a prior pass's environment still holds.
-- **Panic isolation (#538)**: `runtime::worker_loop` runs `step()`/`progress()`/`on_change` under `catch_unwind` (`guarded`/`notify`), and `queue.rs` guards `progress()` reads and job drops done under the lane lock (`safe_progress`/`drop_guarded`); a panicking job is reported `Failed("job panicked: ...")` and never re-stepped, the worker (the single GPU one included) keeps running. A job the UI waits on via a `ReportSlot` needs a `Drop` that fills it (`BackupJob` got one). Ad-hoc threads outside Pounce (#706): `nicti_pounce::guard::catch_panic`; control-server connections get an `internal error` reply line (`control::serve_guarded`), the XMP sidecar writer reports via its last-error line and keeps going; the update checker now reports a dead worker; the cull writer, card plan, `filter_bar`/`folder_browse` `Pending` already did. #740: the telemetry sampler drops a panicking sample (reads `None`/n/a, thread lives; test), card scan reports via its status line, the control accept loop is guarded; folder/catalog dialog thread death acts as Cancel (typed-path fallback) and the folder-panel job retries on its cadence, both accepted. Mutation-proved by `runtime::tests::a_panic*`.
+- **Panic isolation (#538)**: a panicking job is reported `Failed("job panicked: ...")` and never re-stepped; the worker survives. A job the UI waits on via a `ReportSlot` needs a `Drop` that fills it. Threads outside Pounce use `nicti_pounce::guard::catch_panic`. Full: `grep -nF '#538' .claude/docs/jobs/REFERENCE-full.md`.
 - **[#205](https://github.com/jordanfelle/nict ...
 - **[#206](https://github.com/jordanfelle/nict ...
 - **[#466](https://github.com/jordanfelle/nicti/issues/466)**: unchunked mask bake (~1s CUDA unmeasured, ~9s CPU) accepted as the foreground-preemption bound; CPU-lane move breaks ORT-env serialization; measure+chunk is #574.

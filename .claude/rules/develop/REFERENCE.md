@@ -1,6 +1,7 @@
 ---
 paths:
   - "spikes/pupil/**"
+  - "spikes/purr/**"
   - "bench/lrc/auto-tone.ahk"
   - "docs/adr/0099-classic-auto-tone.md"
   - "docs/adr/0101-auto-op-graceful-degradation.md"
@@ -24,9 +25,9 @@ Full reasoning/history: `docs/decisions/develop.md`.
   (Exposure MAE ≤ 0.15 EV, other sliders MAE ≤ 8 / p95 ≤ 20) fixed before real data exists.
 - **Auto-op graceful degradation (#101)** — ...
 - **AI auto-tone (#53)** — ...
-- **Primary metric: per-slider value error, not a golden image** — nothing can render PV2012
-  sliders to pixels yet (#46's job), so a rendered-image comparison would just add a second
-  approximation-error source. #46 owns that comparison once it exists.
+- **Primary metric: per-slider value error, not a golden image** — a rendered-image
+  comparison adds a second approximation-error source (Nicti's own renderer versus LRC's).
+  `nicti-tapetum` now renders these sliders (#46), so an image comparison is possible as a secondary check.
 - **`spikes/pupil::render`** reuses `spikes/rods`' fixed "camera RGB → XYZ(D50) → linear sRGB →
   sRGB OETF" color treatment (not ADR-0038's real DCP pipeline) plus as-shot white balance, to
   reconstruct the default-render proxy LRC's own Auto Settings analyzes.

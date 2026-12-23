@@ -18,13 +18,8 @@ Full reasoning/history: `docs/decisions/licensing.md`.
   network-use clause (§13) — closes the hosted-service loophole, relevant to #58/#64. Un-excludes
   Ultralytics YOLO and exiv2/rexiv2 on license grounds. Removes the LGPL-cdylib-isolation
   requirement for `lensfun-rs` (its `LGPL-3.0-or-later OR GPL-3.0` dual license combines cleanly),
-  and — **corrected 2026-09-25 by #37** — for `rawler`/LibRaw too: an earlier draft treated their
-  bare `LGPL-2.1` grants (no confirmed `-or-later`) as blocking, on the theory that LGPL-2.1 §3's
-  relicense option would force GPL-2.0-only. That's wrong on the primary-source text: §3 lets
-  whoever exercises it pick any GPL version, and more importantly **§§5-6 already permit combining
-  an LGPL-2.1 library into a differently-licensed larger work with no relicensing at all** —
-  exactly LGPL's purpose, given that AGPL permits modification/reverse-engineering (it does, by its
-  copyleft nature). §6(a)'s source condition (for static linking: the *whole combined executable*,
+  and for `rawler`/LibRaw too: **LGPL-2.1 §§5-6 permit combining an LGPL-2.1 library into a differently-licensed
+  larger work with no relicensing**, provided the work permits modification and reverse-engineering, which AGPL does. §6(a)'s source condition (for static linking: the *whole combined executable*,
   not just the library, in relinkable form) is satisfied via **§6(d)** instead (equivalent access
   from the *same place* the binary ships from — a GitHub Release does this naturally, since Nicti
   is itself AGPL-3.0-or-later open source), not automatically by vendoring or public-repo existence

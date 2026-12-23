@@ -4,6 +4,8 @@
 
 Full reasoning/history: `docs/decisions/jobs.md`.
 
+- **Panic isolation (#538)**: `runtime::worker_loop` runs `step()`/`progress()`/`on_change` under `catch_unwind` (`guarded`/`notify`), and `queue.rs` guards `progress()` reads and job drops done under the lane lock (`safe_progress`/`drop_guarded`); a panicking job is reported `Failed("job panicked: ...")` and never re-stepped, the worker (the single GPU one included) keeps running. A job the UI waits on via a `ReportSlot` needs a `Drop` that fills it (`BackupJob` got one). Ad-hoc threads outside Pounce (#706): `nicti_pounce::guard::catch_panic`; control-server connections get an `internal error` reply line (`control::serve_guarded`), the XMP sidecar writer reports via its last-error line and keeps going; the update checker now reports a dead worker; the cull writer, card plan, `filter_bar`/`folder_browse` `Pending` already did. #740: the telemetry sampler drops a panicking sample (reads `None`/n/a, thread lives; test), card scan reports via its status line, the control accept loop is guarded; folder/catalog dialog thread death acts as Cancel (typed-path fallback) and the folder-panel job retries on its cadence, both accepted. Mutation-proved by `runtime::tests::a_panic*`.
+
 - **Production crate (#55, landed): `crates/nicti-pounce`** — promotes `spikes/crouch`'s
   `job`/`cancel`/`queue`/`admission`/`throttle`/`telemetry` (unchanged in design) into a real
   threaded runtime, `runtime::Pounce`. Two lanes answer #206's "CPU decode vs. GPU work" question

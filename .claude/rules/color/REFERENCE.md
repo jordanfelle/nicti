@@ -26,8 +26,8 @@ Full reasoning/history: `docs/decisions/color.md`.
   fingerprint, the payload is `crs:Table_<id>` in the DNG SDK's `dng_big_table` wire format
   (base85 + zlib); `nicti-calico/src/xmp_profile.rs` (promoted from the spike by #321) decodes it and self-checks by recomputing that same
   fingerprint. Verified against all six real Adobe Raw profiles.
-- **Working-space candidates**: linear ProPhoto (ACR's own), Rec.2020, ACEScg — picked by lowest
-  measured ΔE00 against LRC exports, not decided yet.
+- **Working-space candidates**: linear ProPhoto (ACR's own), Rec.2020, ACEScg. Production uses linear
+  ProPhoto; the ΔE00 comparison against LRC exports that would confirm or change it is still open (ADR-0038).
 - **HueSatMap storage order**: value outermost, hue middle, saturation innermost (DNG SDK's
   `dng_hue_sat_map::SetDivisions`) — `huesatmap.rs`'s `index()` reads the parsed bytes directly in
   this order, no transpose in `dcp.rs`.
@@ -38,7 +38,7 @@ Full reasoning/history: `docs/decisions/color.md`.
   retina's LibRaw FFI/submodule.
 - **Scope split with #46** (added 2026-09-27): ...
 - **Color management (#42)** — ...
-- **Black-point compensation (#320)** — LUT monitor bake only (`transform::bake_lut`, Color menu, default on); moxcms 0.9.1 has none; #624: JPEG thumbnails/previews follow it (`SourceTransforms::new_with(display, bpc)`). ...
+- **Black-point compensation (#320)** — LUT monitor bake only (`transform::bake_lut`, Color menu, default on); moxcms 0.9.1 has none; #624: JPEG thumbnails/previews follow it (`SourceTransforms::new_with(display, bpc)`). Full: `grep -nF '#320' .claude/docs/color/REFERENCE-full.md`.
 - **JPEG previews are managed (#319)** — ...
 - **DCP camera profiles in the live suffix ...
 - No-camera-matrix notice (#771): amber "sRGB colour" badge in Loupe/Develop + log line; relative-determinant usability (`MIN_RELATIVE_DET`). Detail: `docs/decisions/color.md`.

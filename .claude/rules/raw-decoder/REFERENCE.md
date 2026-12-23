@@ -59,12 +59,9 @@ Full reasoning/history: `docs/decisions/raw-decoder.md`.
     `LibRawHandle`, `DemosaicQuality`, and `build.rs`'s entire C++ compile step are `#[cfg]`-gated
     on it, `cc`/`clap` are optional deps activated by it). `embedded` (below) is pure Rust and
     always built — `nicti-lair` depends on this crate for `embedded` alone with the feature
-    off, so it never needs `vendor/LibRaw` checked out or a C++ compiler. Discovered the hard way
-    on #41's own PR: a workspace `--exclude nicti-cornea` on the always-on CI jobs doesn't actually
-    keep the C++ build out of them, since `nicti-lair` (unexcluded) still pulls `nicti-cornea`
-    in as a dependency and its `build.rs` used to run unconditionally — the feature gate is the
-    real fix; the CI `--exclude` is redundant belt-and-suspenders on top of it, not sufficient on
-    its own. `spikes/retina` and CI's own `decode-linux`/`decode-windows` job both request the
+    off, so it never needs `vendor/LibRaw` checked out or a C++ compiler. CI's always-on jobs still compile
+    LibRaw, because `nicti-pelt` enables the feature (see `ci`); their `--exclude nicti-cornea` only
+    skips it as a direct target. `spikes/retina` and CI's own `decode-linux`/`decode-windows` job both request the
     feature explicitly (`features = ["libraw"]` / `--all-features`).
 - **`spikes/retina`** (#37/ADR-0037's RAW decoder comparison, plus #40's own comparison tooling) —
   now a thin CLI depending on `crates/nicti-cornea` for its decode step. Subcommands:
