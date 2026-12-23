@@ -1,6 +1,7 @@
 ---
 paths:
   - "crates/nicti-tapetum/**"
+  - "crates/nicti-iris/**"
   - "crates/nicti-pawprint/**"
   - "bench/knead/**"
   - "docs/adr/0044-stage-cached-render-graph.md"

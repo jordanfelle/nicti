@@ -126,8 +126,9 @@ session) checking what's already spoken for.
 ## Adversarial review before opening any PR
 
 Anything substantial goes through an adversarial review loop before it's called done — review →
-verify each finding → fix → re-review if the fixes were non-trivial. Small, low-risk changes may
-skip it (a copy tweak, a comment, a version bump, a one-line config edit).
+verify each finding → fix → review again. Every commit added after a review gets reviewed again;
+only truly trivial fixes (typos, formatting) may skip that. Small, low-risk changes may skip the
+loop altogether (a copy tweak, a comment, a version bump, a one-line config edit).
 
 **Run this BEFORE opening the PR, not after.** Spawn a fresh agent (no explicit `model` override)
 pointed at the branch's diff, prompted hostilely: assume the author was overconfident, name
