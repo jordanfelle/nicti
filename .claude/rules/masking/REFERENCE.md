@@ -1,6 +1,7 @@
 ---
 paths:
   - "crates/nicti-siamese/**"
+  - "crates/nicti-haw/**"
   - "crates/nicti-stalk/**"
   - "crates/nicti-tapetum/src/mask/**"
   - "crates/nicti-tapetum/shaders/mask_*.wgsl"
